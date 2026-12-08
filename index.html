@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekta Plush Gallery | Cloud-Soft Rabbit Plush Stoles & Winter Ponchos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        oat: '#F2ECE4',
+                        sand: '#E6DDD2',
+                        taupe: '#9C8A7A',
+                        blush: '#DFC7BE',
+                        rosewood: '#7A2E36',
+                        espresso: '#2C2420',
+                        mocha: '#4A3D36',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2420;
+            overflow-x: hidden;
+        }
+        .plush-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .plush-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(44, 36, 32, 0.14);
+        }
+        .soft-gradient {
+            background: radial-gradient(circle at top right, #F2ECE4 0%, #FAF7F2 60%, #F5EDE6 100%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-espresso">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand/70 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex flex-col group">
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-espresso group-hover:text-rosewood transition-colors">
+                        Ekta Plush Gallery
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-taupe font-medium -mt-0.5">
+                        @plushyy._
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links (Home, About, Contact) -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="#home" class="text-sm font-medium tracking-wide text-espresso hover:text-rosewood transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-rosewood hover:after:w-full after:transition-all">
+                        Home
+                    </a>
+                    <a href="#about" class="text-sm font-medium tracking-wide text-espresso hover:text-rosewood transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-rosewood hover:after:w-full after:transition-all">
+                        About
+                    </a>
+                    <a href="#contact" class="text-sm font-medium tracking-wide text-espresso hover:text-rosewood transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-rosewood hover:after:w-full after:transition-all">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-oat hover:bg-sand text-espresso text-xs font-medium tracking-wide border border-sand transition-all">
+                        <i data-lucide="instagram" class="w-3.5 h-3.5 text-rosewood"></i>
+                        <span>@plushyy._</span>
+                    </a>
+                    <a href="#collection" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-espresso hover:bg-rosewood text-cream text-xs sm:text-sm font-medium tracking-wide transition-all shadow-sm">
+                        <span>Collection</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-espresso hover:bg-oat transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sand px-6 pt-3 pb-6 space-y-3">
+            <a href="#home" onclick="closeMobileMenu()" class="block py-2 text-base font-medium text-espresso border-b border-sand/50">Home</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block py-2 text-base font-medium text-espresso border-b border-sand/50">About</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block py-2 text-base font-medium text-espresso border-b border-sand/50">Contact</a>
+            <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-oat text-espresso text-sm font-medium border border-sand">
+                <i data-lucide="instagram" class="w-4 h-4 text-rosewood"></i>
+                <span>Follow @plushyy._ on Instagram</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (HOME) -->
+    <section id="home" class="soft-gradient relative overflow-hidden pt-10 pb-20 lg:py-24 border-b border-sand/60">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blush/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-oat rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-sand shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-rosewood animate-pulse"></span>
+                        <span class="text-xs font-medium uppercase tracking-[0.18em] text-mocha">
+                            Winter Couture &amp; Everyday Warmth
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.12] tracking-tight">
+                        Cloud-Soft, <span class="italic font-normal text-rosewood">Rabbit-Like</span> Plush Stoles &amp; Winter Ponchos.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-mocha/90 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                        Wrap yourself in featherlight luxury. Crafted with an irresistibly velvety, cruelty-free plush finish that feels just like soft rabbit fur—designed for effortless winter grace, festive evenings, and cozy getaways.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso hover:bg-rosewood text-cream text-sm font-medium tracking-wide transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span>Explore Collection</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-oat text-espresso border border-sand text-sm font-medium tracking-wide transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-rosewood"></i>
+                            <span>@plushyy._</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlights Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sand/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso">100%</p>
+                            <p class="text-xs text-taupe mt-0.5">Cruelty-Free Plush</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Featherlight</p>
+                            <p class="text-xs text-taupe mt-0.5">Velvet-Soft Drape</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso">All-Occasion</p>
+                            <p class="text-xs text-taupe mt-0.5">Festive &amp; Casual</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Showcase (Exclusively User Photos) -->
+                <div class="lg:col-span-6">
+                    <div class="relative max-w-lg mx-auto">
+                        <!-- Main Hero Image Frame: 1000096106.png -->
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-oat border-4 border-white shadow-2xl relative group cursor-pointer"
+                             onclick="openLightbox('1000096106.png', 'Burgundy & Cream Fur-Trimmed Ombré Poncho (Styled Look)', 'Street-chic ombré burgundy and cream winter poncho finished with an ultra-soft faux-rabbit fur collar and hem.')">
+                            <img src="1000096106.png"
+                                 alt="Burgundy & Cream Fur-Trimmed Ombré Poncho"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Floating Caption Card -->
+                            <div class="absolute bottom-5 left-5 right-5 bg-cream/95 backdrop-blur-md p-4 rounded-2xl border border-white/60 shadow-lg flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-rosewood font-semibold">Signature Edit • @plushyy._</span>
+                                    <h3 class="font-serif text-lg font-semibold text-espresso">Velvet-Touch Plush Stoles &amp; Ponchos</h3>
+                                </div>
+                                <span title="Full-Screen Preview" class="p-2.5 rounded-xl bg-oat group-hover:bg-sand text-espresso transition-colors shrink-0">
+                                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Inset Thumbnail Preview: 1000096073.png -->
+                        <button type="button"
+                                onclick="openLightbox('1000096073.png', 'Midnight Floral Pom-Pom Plush Stole', 'Jet-black plush stole adorned with intricate gold, rust & white floral embroidery and fluffy black pom-poms.')"
+                                class="hidden sm:flex items-center gap-3.5 absolute -left-10 top-10 bg-white/95 backdrop-blur-md p-2.5 pr-4 rounded-2xl shadow-xl border border-sand text-left hover:scale-105 transition-transform">
+                            <img src="1000096073.png"
+                                 alt="Midnight Floral Pom-Pom Plush Stole"
+                                 class="w-14 h-16 rounded-xl object-cover object-top border border-sand shrink-0">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-rosewood font-semibold block">Featured Stole</span>
+                                <p class="text-xs font-semibold text-espresso">Midnight Floral Pom-Pom</p>
+                                <p class="text-[11px] text-mocha/80">Tap to inspect detail</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED COLLECTION / LOOKBOOK SECTION -->
+    <section id="collection" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rosewood">Curated Winter Edit</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">
+                        Signature Stoles &amp; Cozy Ponchos
+                    </h2>
+                    <p class="text-sm sm:text-base text-mocha/85 font-light">
+                        Explore all 8 exclusive pieces from our boutique lookbook. Filter by Stoles or Winter Ponchos, tap any image for a full-screen detail view, or inquire directly via Instagram DM.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 bg-oat p-1.5 rounded-full border border-sand self-start">
+                    <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-espresso text-cream transition-all">
+                        All Pieces (8)
+                    </button>
+                    <button onclick="filterProducts('stole')" data-filter="stole" class="filter-btn px-4 py-2 rounded-full text-xs font-medium text-espresso hover:bg-sand/60 transition-all">
+                        Plush Stoles (4)
+                    </button>
+                    <button onclick="filterProducts('poncho')" data-filter="poncho" class="filter-btn px-4 py-2 rounded-full text-xs font-medium text-espresso hover:bg-sand/60 transition-all">
+                        Winter Ponchos (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid (All 8 Exclusive Pieces) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 lg:py-28 bg-oat/70 border-y border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Visual Collage (Exclusively 1000096082.jpg & 1000095593.jpg) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-[3/4] rounded-3xl overflow-hidden bg-sand border-2 border-white shadow-md group cursor-pointer"
+                             onclick="openLightbox('1000096082.jpg', 'Pastel Pink Fur-Trimmed Pearl & Bow Poncho (Boutique Display)', 'Close-up boutique display showcasing the cloud-soft pink faux-rabbit fur collar, pom-pom ties, pearl studs, and pastel ribbon bows.')">
+                            <img src="1000096082.jpg"
+                                 alt="Pastel Pink Fur-Trimmed Pearl & Bow Poncho Boutique Display"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="aspect-[3/4] rounded-3xl overflow-hidden bg-sand border-2 border-white shadow-md translate-y-6 group cursor-pointer"
+                             onclick="openLightbox('1000095593.jpg', 'Burgundy & Cream Fur-Trimmed Ombré Poncho (Boutique Hanger)', 'Close-up boutique hanger view of our deep burgundy-to-cream ombré winter poncho trimmed with plush faux-rabbit fur.')">
+                            <img src="1000095593.jpg"
+                                 alt="Burgundy & Cream Fur-Trimmed Ombré Poncho Boutique Hanger"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Story Content -->
+                <div class="lg:col-span-7 space-y-6 pt-6 lg:pt-0">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cream border border-sand text-xs font-semibold uppercase tracking-[0.18em] text-rosewood">
+                        Our Story &amp; Craft
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso leading-tight">
+                        About Ekta Plush Gallery
+                    </h2>
+
+                    <div class="space-y-4 text-mocha/90 text-base leading-relaxed font-light">
+                        <p>
+                            Welcome to <strong class="font-medium text-espresso">Ekta Plush Gallery</strong>—where winter warmth meets effortless elegance. Born from a love for ultra-soft textures and timeless silhouettes, our boutique curates <strong class="font-medium text-espresso">rabbit-like plush stoles and cozy winter ponchos</strong> that feel like a gentle hug on chilly days.
+                        </p>
+                        <p>
+                            We believe winter wear should never feel heavy, scratchy, or dull. Every stole and poncho in our collection is crafted from premium, <strong class="font-medium text-espresso">100% cruelty-free faux-rabbit plush</strong>—celebrated for its cloud-soft touch, breathable insulation, and graceful drape.
+                        </p>
+                        <p>
+                            Whether you are styling a belted fern-leaf stole over a turtleneck, draping an embroidered pom-pom wrap for an evening celebration, or slipping into a fur-trimmed winter poncho for coffee runs and mountain getaways, Ekta Plush Gallery brings versatile luxury right to your wardrobe.
+                        </p>
+                    </div>
+
+                    <!-- 3 Key Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-cream border border-sand">
+                            <i data-lucide="feather" class="w-5 h-5 text-rosewood mb-2"></i>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">Cloud-Soft Feel</h3>
+                            <p class="text-xs text-mocha/80 mt-1">Velvety rabbit-plush fibers that stay gentle on sensitive skin.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream border border-sand">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-rosewood mb-2"></i>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">Versatile Drape</h3>
+                            <p class="text-xs text-mocha/80 mt-1">Effortlessly transitions from casual winter chic to festive couture.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream border border-sand">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-rosewood mb-2"></i>
+                            <h3 class="font-serif text-lg font-semibold text-espresso">Curated Quality</h3>
+                            <p class="text-xs text-mocha/80 mt-1">Hand-checked embroidery, pom-poms, pearl work, and plush density.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM FEED INTEGRATION SECTION -->
+    <section id="instagram-feed" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header + Direct Instagram Link -->
+            <div class="bg-oat rounded-3xl p-6 sm:p-10 border border-sand mb-12">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-rosewood">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            <span>Official Lookbook Gallery • @plushyy._</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+                            From Our Instagram (@plushyy._)
+                        </h2>
+                        <p class="text-sm text-mocha/85 font-light leading-relaxed">
+                            Browse all 8 featured stoles and winter ponchos from <strong class="font-medium text-espresso">@plushyy._</strong>. Tap any look below to view it full-screen or message us directly on Instagram to reserve your piece.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-espresso hover:bg-rosewood text-cream text-sm font-medium transition-all shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            <span>Follow &amp; DM @plushyy._</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8-Card Instagram Visual Grid (Strictly the 8 Uploaded Images) -->
+            <div id="insta-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 lg:py-28 bg-oat/70 border-t border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cream border border-sand text-xs font-semibold uppercase tracking-[0.18em] text-rosewood">
+                        Get In Touch
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso leading-tight">
+                        Order or Inquire With Us
+                    </h2>
+                    <p class="text-sm sm:text-base text-mocha/90 font-light leading-relaxed">
+                        Have a question about colors, styling, or shipping? Send us a direct DM on Instagram <strong class="font-medium text-espresso">@plushyy._</strong> or prepare your inquiry note below and paste it straight into our DM.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-cream hover:bg-white border border-sand transition-all group">
+                            <div class="w-12 h-12 rounded-2xl bg-espresso text-cream flex items-center justify-center shrink-0 group-hover:bg-rosewood transition-colors">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xs uppercase tracking-wider text-taupe font-semibold">Instagram DM (Fastest Reply)</p>
+                                <p class="text-base font-semibold text-espresso">@plushyy._</p>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-taupe group-hover:text-rosewood transition-colors"></i>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-sand">
+                            <div class="w-12 h-12 rounded-2xl bg-oat text-rosewood flex items-center justify-center shrink-0 border border-sand">
+                                <i data-lucide="package-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-taupe font-semibold">Pan-India Dispatch</p>
+                                <p class="text-sm font-medium text-espresso">Carefully packed &amp; shipped across India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleContactSubmit(event)" class="bg-cream p-6 sm:p-10 rounded-3xl border border-sand shadow-sm space-y-5">
+                        <h3 class="font-serif text-2xl font-semibold text-espresso">Quick Order &amp; Price Inquiry</h3>
+                        <p class="text-xs text-mocha/80">Fill out your preferred stole or poncho below—we will format and copy your message so you can paste it directly into our Instagram DM.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cust-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Your Name</label>
+                                <input type="text" id="cust-name" required placeholder="e.g. Ananya Sharma"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-sand text-sm text-espresso focus:outline-none focus:border-rosewood">
+                            </div>
+                            <div>
+                                <label for="cust-handle" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Instagram Handle or Phone</label>
+                                <input type="text" id="cust-handle" required placeholder="e.g. @ananya or +91..."
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-sand text-sm text-espresso focus:outline-none focus:border-rosewood">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cust-interest" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Product Interest</label>
+                            <select id="cust-interest" class="w-full px-4 py-3 rounded-xl bg-white border border-sand text-sm text-espresso focus:outline-none focus:border-rosewood">
+                                <option value="Rabbit-Like Soft Plush Stole">Rabbit-Like Soft Plush Stole</option>
+                                <option value="Cozy Winter Poncho">Cozy Winter Poncho</option>
+                                <option value="Both Stoles & Winter Ponchos">Both Stoles &amp; Winter Ponchos</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cust-message" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Selected Piece &amp; Message</label>
+                            <textarea id="cust-message" rows="3" placeholder="Tell us which stole or poncho caught your eye..."
+                                      class="w-full px-4 py-3 rounded-xl bg-white border border-sand text-sm text-espresso focus:outline-none focus:border-rosewood"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-full bg-espresso hover:bg-rosewood text-cream text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Copy Inquiry Message</span>
+                            </button>
+                            <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="py-3.5 px-6 rounded-full bg-oat hover:bg-sand text-espresso border border-sand text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="w-4 h-4 text-rosewood"></i>
+                                <span>Open @plushyy._ DM</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-cream/90 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif text-2xl font-semibold text-cream">Ekta Plush Gallery</p>
+                <p class="text-xs text-cream/60 mt-1">Cloud-Soft Rabbit-Like Plush Stoles &amp; Winter Ponchos</p>
+            </div>
+
+            <div class="flex items-center gap-8 text-xs uppercase tracking-widest text-cream/75">
+                <a href="#home" class="hover:text-blush transition-colors">Home</a>
+                <a href="#about" class="hover:text-blush transition-colors">About</a>
+                <a href="#collection" class="hover:text-blush transition-colors">Collection</a>
+                <a href="#contact" class="hover:text-blush transition-colors">Contact</a>
+            </div>
+
+            <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-rosewood text-cream text-xs font-medium transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4 text-blush"></i>
+                <span>@plushyy._</span>
+            </a>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-center text-[11px] text-cream/50">
+            &copy; <span id="current-year"></span> Ekta Plush Gallery. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX / QUICK-VIEW MODAL -->
+    <div id="lightbox-modal" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cream border border-sand rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative my-6 grid grid-cols-1 md:grid-cols-12">
+            <button type="button" onclick="closeLightbox()" aria-label="Close preview" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-cream/90 hover:bg-white text-espresso shadow-md border border-sand transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="md:col-span-7 bg-oat aspect-[4/5] md:aspect-auto max-h-[75vh] overflow-hidden">
+                <img id="lightbox-img" src="1000096106.png" alt="Product Detail Preview" class="w-full h-full object-cover object-top">
+            </div>
+
+            <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div class="space-y-3">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-rosewood">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ekta Plush Gallery
+                    </span>
+                    <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug">
+                        Product Title
+                    </h3>
+                    <p id="lightbox-desc" class="text-sm text-mocha/90 leading-relaxed font-light">
+                        Product description.
+                    </p>
+                </div>
+
+                <div class="space-y-3 pt-4 border-t border-sand">
+                    <button type="button" id="lightbox-inquire-btn" class="w-full py-3.5 rounded-full bg-espresso hover:bg-rosewood text-cream text-xs font-semibold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Inquire for Price</span>
+                    </button>
+                    <a href="https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-oat hover:bg-sand text-espresso border border-sand text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="instagram" class="w-4 h-4 text-rosewood"></i>
+                        <span>DM @plushyy._ on Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Official Instagram URL & Handle ---
+        const INSTA_URL = "https://www.instagram.com/plushyy._?evlk=emIycW5qNG5pY3dm";
+        const INSTA_HANDLE = "@plushyy._";
+
+        // --- Strictly the 8 Uploaded Product Images ---
+        const PRODUCTS = [
+            {
+                id: 1,
+                category: "stole",
+                badge: "Festive Signature",
+                title: "Midnight Floral Pom-Pom Plush Stole",
+                subtitle: "Jet-black plush stole with intricate gold, rust & white floral embroidery and fluffy black pom-poms.",
+                stylingNote: "Drapes effortlessly over ivory tops, kurtas, and evening dresses.",
+                image: "1000096073.png",
+                swatchHex: "#1C1A1B",
+                colorName: "Midnight Black"
+            },
+            {
+                id: 2,
+                category: "stole",
+                badge: "Classic Weave",
+                title: "Crimson Fern Fringed Plush Stole",
+                subtitle: "Deep burgundy-crimson plush stole woven with warm cream fern leaves and knotted cream tassels.",
+                stylingNote: "Loop loosely around the neck for refined everyday winter warmth.",
+                image: "1000096071.png",
+                swatchHex: "#7A1C24",
+                colorName: "Deep Crimson"
+            },
+            {
+                id: 3,
+                category: "poncho",
+                badge: "Bestseller",
+                title: "Burgundy & Cream Fur-Trimmed Ombré Poncho (Styled Look)",
+                subtitle: "Street-chic ombré burgundy and cream poncho finished with a plush faux-rabbit fur collar and hem.",
+                stylingNote: "Pair with fitted black trousers and ankle boots for effortless winter style.",
+                image: "1000096106.png",
+                swatchHex: "#7A2E36",
+                colorName: "Burgundy & Cream"
+            },
+            {
+                id: 4,
+                category: "poncho",
+                badge: "Sweet Pastel",
+                title: "Blush Pink Fur-Collar Pearl & Bow Poncho (Styled Look)",
+                subtitle: "Cloud-soft blush pink poncho with plush faux-fur collar, pom-pom ties, pearl accents, and pastel bow appliqués.",
+                stylingNote: "Style loose over knits or cinch with a belt for a tailored winter look.",
+                image: "1000096037.png",
+                swatchHex: "#EBBDC3",
+                colorName: "Blush Pink"
+            },
+            {
+                id: 5,
+                category: "stole",
+                badge: "2351# Leaf Edit",
+                title: "Charcoal Fern Belted Plush Stole",
+                subtitle: "Charcoal-olive leaf-patterned fringed stole designed for versatile belted or draped styling.",
+                stylingNote: "Cinch at the waist with a leather belt over a turtleneck for a structured silhouette.",
+                image: "1000096046.png",
+                swatchHex: "#4D4E46",
+                colorName: "Charcoal Olive"
+            },
+            {
+                id: 6,
+                category: "stole",
+                badge: "2351# Leaf Edit",
+                title: "Terracotta Rust Fern Belted Plush Stole",
+                subtitle: "Warm rust-terracotta leaf-patterned fringed stole crafted in featherlight, zero-itch plush.",
+                stylingNote: "Adds rich autumn-winter warmth to monochrome black or neutral outfits.",
+                image: "1000096040.png",
+                swatchHex: "#9E3B2B",
+                colorName: "Terracotta Rust"
+            },
+            {
+                id: 7,
+                category: "poncho",
+                badge: "Boutique Display",
+                title: "Pastel Pink Fur-Trimmed Pearl & Bow Poncho (Boutique Display)",
+                subtitle: "Close-up boutique display showcasing the velvety pink fur collar, pom-poms, pearl studs, and pastel ribbon bows.",
+                stylingNote: "Delicate pearl beading and fringed hem for standout winter charm.",
+                image: "1000096082.jpg",
+                swatchHex: "#EBBDC3",
+                colorName: "Pastel Pink"
+            },
+            {
+                id: 8,
+                category: "poncho",
+                badge: "Boutique Hanger",
+                title: "Burgundy & Cream Fur-Trimmed Ombré Poncho (Boutique Hanger)",
+                subtitle: "Close-up boutique hanger view highlighting the rich burgundy-to-cream gradient and dense faux-rabbit fur trim.",
+                stylingNote: "Plush shawl-style collar keeps neck and shoulders cozy all day.",
+                image: "1000095593.jpg",
+                swatchHex: "#7A2E36",
+                colorName: "Burgundy & Cream"
+            }
+        ];
+
+        const INSTA_POSTS = [
+            {
+                image: "1000096106.png",
+                title: "Burgundy & Cream Fur-Trimmed Ombré Poncho",
+                caption: "Ombré burgundy & cream winter poncho trimmed with cloud-soft faux-rabbit fur ✨ DM @plushyy._ to order!"
+            },
+            {
+                image: "1000096073.png",
+                title: "Midnight Floral Pom-Pom Plush Stole",
+                caption: "Rich floral embroidery paired with fluffy black pom-poms—made for festive evenings and chilly days."
+            },
+            {
+                image: "1000096037.png",
+                title: "Blush Pink Fur-Collar Pearl & Bow Poncho",
+                caption: "Softest blush pink poncho with fur collar, pom-pom ties, pearl studs & pastel bow details 💕"
+            },
+            {
+                image: "1000096071.png",
+                title: "Crimson Fern Fringed Plush Stole",
+                caption: "Deep crimson fern-leaf weave with soft cream fringes—lightweight warmth you will reach for daily."
+            },
+            {
+                image: "1000096046.png",
+                title: "Charcoal Fern Belted Plush Stole",
+                caption: "Style our charcoal-olive fern leaf stole belted at the waist for effortless winter street chic."
+            },
+            {
+                image: "1000096040.png",
+                title: "Terracotta Rust Fern Belted Plush Stole",
+                caption: "Warm terracotta rust fern-leaf plush stole—featherlight drape with zero itch."
+            },
+            {
+                image: "1000096082.jpg",
+                title: "Pastel Pink Fur-Trimmed Pearl & Bow Poncho",
+                caption: "Up-close look at the plush collar, pearl work & delicate ribbon bows on our Pastel Pink Poncho."
+            },
+            {
+                image: "1000095593.jpg",
+                title: "Burgundy & Cream Fur-Trimmed Ombré Poncho",
+                caption: "Fresh on the boutique hanger: deep burgundy-to-cream ombré poncho with ultra-plush fur trim."
+            }
+        ];
+
+        let activeFilter = "all";
+
+        // --- Toast Notification Utility ---
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-3 bg-espresso text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-medium transition-all duration-300';
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-blush shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        // --- Render Product Collection Grid (Strictly the 8 Items) ---
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = activeFilter === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === activeFilter);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="plush-card bg-white rounded-3xl overflow-hidden border border-sand/80 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-oat overflow-hidden cursor-pointer"
+                             onclick="openLightbox('${product.image}', '${product.title.replace(/'/g, "\\'")}', '${product.subtitle.replace(/'/g, "\\'")}')">
+                            <img src="${product.image}"
+                                 alt="${product.title}"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                            
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/95 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-espresso shadow-xs border border-sand">
+                                ${product.badge}
+                            </span>
+
+                            <span title="Quick View" class="absolute top-3.5 right-3.5 p-2 rounded-full bg-cream/90 hover:bg-white text-espresso shadow-md border border-sand transition-all opacity-90 group-hover:opacity-100">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] uppercase tracking-[0.18em] text-rosewood font-semibold">
+                                    ${product.category === 'stole' ? 'Rabbit-Soft Stole' : 'Winter Poncho'}
+                                </span>
+                                <span class="text-[11px] font-medium text-mocha">${product.colorName}</span>
+                            </div>
+
+                            <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">
+                                ${product.title}
+                            </h3>
+
+                            <p class="text-xs text-mocha/85 leading-relaxed font-light">
+                                ${product.subtitle}
+                            </p>
+
+                            <div class="pt-1 flex items-center gap-2">
+                                <span title="${product.colorName}"
+                                      class="w-4 h-4 rounded-full border border-sand ring-2 ring-espresso ring-offset-1 inline-block shrink-0"
+                                      style="background-color: ${product.swatchHex};">
+                                </span>
+                                <span class="text-[11px] text-taupe ml-1">${product.stylingNote}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-1 flex flex-col gap-2">
+                        <button type="button"
+                                onclick="inquireProduct('${product.title.replace(/'/g, "\\'")}', '${product.colorName}')"
+                                class="w-full py-2.5 rounded-full bg-oat hover:bg-espresso text-espresso hover:text-cream text-xs font-semibold uppercase tracking-wider border border-sand hover:border-espresso transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span>Inquire for Price</span>
+                        </button>
+                        <a href="${INSTA_URL}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-1.5 text-center text-[11px] font-medium text-taupe hover:text-rosewood transition-colors">
+                            Or DM ${INSTA_HANDLE} directly &rarr;
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- Category Filter ---
+        function filterProducts(category) {
+            activeFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-espresso', 'text-cream');
+                    btn.classList.remove('text-espresso', 'hover:bg-sand/60');
+                } else {
+                    btn.classList.remove('bg-espresso', 'text-cream');
+                    btn.classList.add('text-espresso', 'hover:bg-sand/60');
+                }
+            });
+            renderProducts();
+        }
+
+        // --- Inquire Pre-fill & Scroll to Contact ---
+        function inquireProduct(title, color) {
+            const contactSection = document.getElementById('contact');
+            const interestSelect = document.getElementById('cust-interest');
+            const messageBox = document.getElementById('cust-message');
+
+            if (title.toLowerCase().includes('poncho')) {
+                interestSelect.value = 'Cozy Winter Poncho';
+            } else {
+                interestSelect.value = 'Rabbit-Like Soft Plush Stole';
+            }
+
+            messageBox.value = `Hi Ekta Plush Gallery! I'd love to know the price and availability for "${title}" (${color}).`;
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(`Pre-filled inquiry for ${title}`);
+        }
+
+        // --- Render Instagram Gallery Grid (Strictly the 8 Uploaded Images) ---
+        function renderInstaFeed() {
+            const grid = document.getElementById('insta-gallery-grid');
+            grid.innerHTML = INSTA_POSTS.map(post => `
+                <div onclick="openLightbox('${post.image}', '${post.title.replace(/'/g, "\\'")}', '${post.caption.replace(/'/g, "\\'")}')"
+                     class="group relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden bg-oat border border-sand shadow-xs cursor-pointer">
+                    <img src="${post.image}"
+                         alt="${post.title}"
+                         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    
+                    <span class="absolute top-3 right-3 z-10 p-2 rounded-full bg-cream/90 text-espresso shadow-sm border border-sand">
+                        <i data-lucide="instagram" class="w-3.5 h-3.5 text-rosewood"></i>
+                    </span>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 sm:p-5 flex flex-col justify-end gap-2 text-cream">
+                        <span class="text-[11px] font-semibold text-blush">${INSTA_HANDLE}</span>
+                        <h4 class="font-serif text-base sm:text-lg font-semibold leading-tight">${post.title}</h4>
+                        <p class="text-xs leading-relaxed line-clamp-2 font-light text-cream/90">${post.caption}</p>
+                        <div class="pt-1 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-white underline underline-offset-4">Preview Look</span>
+                            <a href="${INSTA_URL}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-blush hover:text-white">
+                                <span>Instagram</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- Lightbox Modal Controls ---
+        function openLightbox(imageSrc, title, description) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imageSrc;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = description;
+
+            const inquireBtn = document.getElementById('lightbox-inquire-btn');
+            inquireBtn.onclick = function() {
+                closeLightbox();
+                inquireProduct(title, 'Featured Shade');
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Contact Form Submit with Clipboard Copy ---
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const handle = document.getElementById('cust-handle').value.trim();
+            const interest = document.getElementById('cust-interest').value;
+            const message = document.getElementById('cust-message').value.trim();
+
+            const formattedText = `Hello Ekta Plush Gallery!\nName: ${name}\nContact: ${handle}\nInterested in: ${interest}\nMessage: ${message || 'Please share available designs & prices.'}`;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = formattedText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Inquiry copied! Paste it directly in our Instagram DM.');
+            } catch (err) {
+                showToast('Inquiry ready! Reach out to us on Instagram DM.');
+            }
+            document.body.removeChild(tempArea);
+            event.target.reset();
+        }
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // --- Initialize on Load ---
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderProducts();
+            renderInstaFeed();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
